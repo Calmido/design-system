@@ -335,17 +335,13 @@
   .av-ring > .avatar { position: relative; width: 50px; height: 50px; }
   .av-ring--track   { --ring: rgba(0,0,0,0.13); }
   .av-ring--safe    { --ring: conic-gradient(var(--c-threat-safe) 0 20%, rgba(0,0,0,0.13) 0); }
-  .av-ring--warning { --ring: conic-gradient(var(--c-threat-elevated) 0 62%, rgba(0,0,0,0.13) 0); }
-  .av-ring--danger  { --ring: conic-gradient(var(--c-threat-dangerous) 0 90%, rgba(0,0,0,0.13) 0); }
-  .av-ring--invalid { --ring: repeating-conic-gradient(var(--c-threat-dangerous) 0 5.625deg, var(--c-white) 0 11.25deg); }
-  .av-ring--full-safe    { --ring: var(--c-threat-safe); }
-  .av-ring--full-warning { --ring: var(--c-threat-elevated); }
-  .av-ring--full-danger  { --ring: var(--c-threat-dangerous); }
-  /* Word ring: a full ring in the band's colour, the verdict round it (Android Avatars.withWordRing). */
+  .av-ring--full { --ring: var(--c-threat-safe); }
+  /* Word ring: a full ring in the band's colour, the word round it (Android Avatars.withWordRing). 19% of the image. */
   .av-word { position: relative; width: 120px; height: 120px; display: inline-flex; align-items: center; justify-content: center; }
   .av-word > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .av-word > .avatar { position: relative; width: 82px; height: 82px; }
-  .av-word text { font: 700 25px var(--font-body); fill: var(--c-white); }
+  .av-word > .avatar { position: relative; width: 74.4px; height: 74.4px; }
+  .av-word > .avatar svg { width: 56%; height: 56%; }
+  .av-word text { font: 700 30px var(--font-body); fill: var(--c-white); }
   .av-disc--red { background: var(--c-threat-dangerous); }
   .av-disc--red .ico-mask, .av-disc--red svg { color: var(--c-white); }
   .av-cap { font-family: var(--font-mono); font-size: 11px; color: var(--c-grey-ink); letter-spacing: 0.04em; text-transform: uppercase; }
@@ -538,23 +534,12 @@
   .caller-card--alert .caller-card__top-label,
   .caller-card--alert .caller-card__warning { color: var(--c-white); }
 
-  .caller-card--shielded { --dotted-card-bg: linear-gradient(135deg, var(--c-bg-dark) 0%, #000 100%); --dotted-card-dot-opacity: 0.06; }
-  .caller-card--shielded .caller-card__icon { background-color: transparent; border-radius: 0; }
-  .caller-card--shielded .caller-card__icon-mask {
-    width: 50px; height: 50px; background-color: var(--c-bright-green);
-    -webkit-mask: url('icons/lock_person.svg') center / contain no-repeat;
-            mask: url('icons/lock_person.svg') center / contain no-repeat;
-  }
-  .caller-card--shielded,
-  .caller-card--shielded .caller-card__name,
-  .caller-card--shielded .caller-card__meta { color: var(--c-bright-green); }
-
   /* ── Threat meter ──────────────────────────────────────────────
      Cross-platform community-threat bar. Driven by the backend
      threat interval (domain-service docs/rank-algorithm.md): a 0–1
      danger axis (0 = safe … 1 = dangerous) with `mean`, `lower`/`upper`
      confidence bounds, and a discrete `band` (0 Unknown · 1 Low ·
-     2 Elevated · 3 High). Safe is LEFT (green), dangerous RIGHT (red),
+     2 Elevated · 3 High). Safe is LEFT (green), suspicious RIGHT (red),
      so every value maps to a left-origin percentage. iOS/Android
      reimplement the same geometry natively from the same DTO. The
      stops are the threat-* scale tokens. */
@@ -1062,8 +1047,8 @@
         <div class="swatch"><div class="chip" style="background:#FF3260"></div><div class="meta"><div class="name">Stop Red</div><div class="hex">#FF3260</div><div class="use">Scam / block. Used on Who-is-calling red variant.</div></div></div>
         <div class="swatch"><div class="chip" style="background:#FD5240"></div><div class="meta"><div class="name">Alert Red</div><div class="hex">#FD5240</div><div class="use">Warning chips, non-critical alerts.</div></div></div>
         <div class="swatch"><div class="chip" style="background:#690005"></div><div class="meta"><div class="name">Dark Red</div><div class="hex">#690005</div><div class="use">Error text on light backgrounds.</div></div></div>
-        <div class="swatch"><div class="chip" style="background:#D0103A"></div><div class="meta"><div class="name">Threat Dangerous Ink</div><div class="hex">#D0103A</div><div class="use">"Gevaarlijk" text and icons, error messages. 5.5:1 on white.</div></div></div>
-        <div class="swatch"><div class="chip" style="background:#8A5300"></div><div class="meta"><div class="name">Threat Elevated Ink</div><div class="hex">#8A5300</div><div class="use">"Verdacht" text and icons. 6.3:1 on white.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#D0103A"></div><div class="meta"><div class="name">Threat Dangerous Ink</div><div class="hex">#D0103A</div><div class="use">"Verdacht" text and icons, error messages. 5.5:1 on white.</div></div></div>
+        <div class="swatch"><div class="chip" style="background:#8A5300"></div><div class="meta"><div class="name">Threat Elevated Ink</div><div class="hex">#8A5300</div><div class="use">"Gemeld" text and icons. 6.3:1 on white.</div></div></div>
       </div>
     </div>
 
@@ -1094,8 +1079,8 @@
             <p class="t-body-m"><a href="#colors" style="color: var(--c-ink-link)">Link ink</a> · <span style="color: var(--c-ink-green)">green ink</span></p>
             <div class="btn-row">
               <span class="badge badge--safe"><span class="ico-mask" style="--ico:url('icons/shield_check.svg')" aria-hidden="true"></span>Safe</span>
-              <span class="badge badge--warning"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Suspicious</span>
-              <span class="badge badge--danger"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Dangerous</span>
+              <span class="badge badge--warning"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Reported</span>
+              <span class="badge badge--danger"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Suspicious</span>
             </div>
             <input class="theme-demo__input" value="border-strong" aria-label="Example input" />
             <div class="btn-row"><button class="btn btn--filled is-focus">Focused</button></div>
@@ -1108,8 +1093,8 @@
             <p class="t-body-m"><a href="#colors" style="color: var(--c-ink-link)">Link ink</a> · <span style="color: var(--c-ink-green)">green ink</span></p>
             <div class="btn-row">
               <span class="badge badge--safe"><span class="ico-mask" style="--ico:url('icons/shield_check.svg')" aria-hidden="true"></span>Safe</span>
-              <span class="badge badge--warning"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Suspicious</span>
-              <span class="badge badge--danger"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Dangerous</span>
+              <span class="badge badge--warning"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Reported</span>
+              <span class="badge badge--danger"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Suspicious</span>
             </div>
             <input class="theme-demo__input" value="border-strong" aria-label="Example input" />
             <div class="btn-row"><button class="btn btn--filled is-focus">Focused</button></div>
@@ -1639,66 +1624,78 @@
 
     <div class="panel">
       <h3>Faces</h3>
-      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">Every caller has one <strong>face</strong> and one <strong>status</strong>, decided once and drawn per surface. The face is the first that applies: saved contact → member → business → unknown. A photo (device photo, Calmido avatar, business logo) wins. Without one, a member gets the Calmido C on every surface, never initials, as a business gets the building. A saved contact gets initials on bright blue, except on the caller card, which never shows initials: the silhouette. Anyone else gets the silhouette. In the system caller ID only a verified member shows their photo; any other member the C.</p>
+      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">Every caller has one <strong>face</strong> and one <strong>status</strong>, decided once and drawn per surface. The face is the first that applies: saved contact → member → business → unknown. A photo (device photo, Calmido avatar, business logo) wins. Without one, a member gets the Calmido C on every surface, never initials, as a business gets the building. A saved contact gets initials on bright blue, except on the caller card, which never shows initials: the silhouette. Anyone else gets the silhouette. On every surface only a verified member who isn't shielded shows their own photo; any other member the C. A <strong>business logo</strong> is shown whole, at 72% of a white disc, never cropped to the circle; while it loads, or without one, the building. In the system caller ID a logo shows only once the lookup cached it.</p>
       <div class="av-row">
         <div class="av-cell"><span class="avatar avatar--face">MV</span><span class="av-cap">contact, no photo</span></div>
         <div class="av-cell"><span class="avatar avatar--unknown"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span><span class="av-cap">no name</span></div>
         <div class="av-cell"><span class="avatar avatar--business"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3v2H5v14h4v-4h2v4h8V9h-6V3h-.5zM7 7h2v2H7V7zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm6-4h2v2h-2v-2zm0 4h2v2h-2v-2z"/></svg></span><span class="av-cap">business, no logo</span></div>
         <div class="av-cell"><span class="avatar avatar--unknown"><span class="ico-mask" style="--ico:url('icons/logo_1.svg'); width:24px; height:24px"></span></span><span class="av-cap">member, no photo</span></div>
       </div>
-      <small class="tok">Initials: white on --c-bright-blue. Placeholder: white on #B4CBCD.</small>
+      <small class="tok">Initials: white Geologica Bold at 40% of the disc, on --c-bright-blue. Placeholder: white on #B4CBCD; the silhouette at 70% of the disc, the C 62%, the building 56%, block / lock / danger 50%.</small>
     </div>
 
     <div class="panel">
       <h3>Lists — face, and the lock when locked</h3>
-      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">Recents, Reports, Contacts and the dialpad result always show the face, with one badge at most: the red lock of a <strong>locked</strong> member. Nothing else gets a badge in a list, not the verified seal and not the shielded lock: next to the chip and the call button they made the rows too busy, and the dark lock hardly showed (2026-11-16). A verdict stays in the chip. A <strong>verified</strong> member shows their own photo, else the Calmido C. An <strong>unverified</strong> member shows the C — never their own photo, initials or name in a list. A <strong>shielded</strong> member shows the C: anonymous, not dangerous. The seal and the shield stay on the caller card. No arcs anywhere in the app.</p>
+      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">Recents, Reports, Contacts and the dialpad result always show the face, with one badge at most: the red lock of a <strong>locked</strong> member. Nothing else gets a badge in a list, not the verified seal and not the shielded lock: next to the chip and the call button they made the rows too busy, and the dark lock hardly showed (2026-11-16). A verdict stays in the chip. A <strong>verified</strong> member shows their own photo, else the Calmido C. An <strong>unverified</strong> member shows the C — never their own photo, initials or name in a list. A <strong>shielded</strong> member shows the C: anonymous, not a warning. The seal and the shield lock stay on the caller card, in its flag row. No arcs anywhere in the app.</p>
       <div class="av-row">
         <div class="av-cell"><span class="av"><span class="avatar avatar--face">MV</span><span class="av-badge av-badge--red"><span class="ico-mask" style="--ico:url('icons/lock.svg')"></span></span></span><span class="av-cap">locked</span></div>
         <div class="av-cell"><span class="av"><span class="avatar avatar--unknown"><span class="ico-mask" style="--ico:url('icons/logo_1.svg'); width:24px; height:24px"></span></span></span><span class="av-cap">unverified member</span></div>
         <div class="av-cell"><span class="av"><span class="avatar avatar--unknown"><span class="ico-mask" style="--ico:url('icons/logo_1.svg'); width:24px; height:24px"></span></span></span><span class="av-cap">shielded member</span></div>
       </div>
-      <small class="tok">Only Locked has a badge in a list. Blocked: no badge, the chip says it.</small>
+      <small class="tok">Only Locked has a badge in a list. Blocked: no badge, the chip says it. Badge: 48% of the avatar, --c-threat-dangerous, 1 white ring, white lock at 26%, 10% outside at the bottom right.</small>
     </div>
 
     <div class="panel">
       <h3>System caller ID — rings</h3>
-      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">The phone's own call screen and the notification. No badges; the ring carries it. <strong>Every caller but a saved contact has a ring</strong> — the grey track alone when Calmido has checked the number but has no score for it yet. <strong>A solid arc is a community score</strong>, sweeping from 12 o'clock. Only a <strong>verified</strong> member's own photo and name ring; without a photo they ring as the Calmido C with their name, never initials. An unverified member rings as the Calmido C and, in the dialer, as <em>Calmido Member</em>. <strong>A striped ring is Calmido's flag, not a score</strong>: a locked account and an invalid number. A saved contact keeps its bare face; blocked is the member's own decision and gets no ring.</p>
-      <div class="av-row">
+      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">The phone's own call screen: Android's image, and iOS's Live Caller ID image, which api-service draws. No badges; the ring carries it. <strong>Every caller but a saved contact has a ring</strong>: the grey track alone when Calmido has checked the number but has no score for it yet (iOS gets no image at all for an unknown number without a score). <strong>A solid ring is a community score.</strong> Only a <strong>verified</strong> member's own photo and name ring; without a photo they ring as the Calmido C with their name, never initials. An unverified or shielded member rings as the Calmido C, without a name. Blocked is the member's own decision and gets no ring.</p>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="wr-path" d="M128,231.68 a103.68,103.68 0 1,1 0,-207.36 a103.68,103.68 0 1,1 0,207.36"/></defs></svg>
+      <div class="av-row" style="margin-bottom: 16px;">
         <div class="av-cell"><span class="avatar avatar--face">MV</span><span class="av-cap">saved contact</span></div>
         <div class="av-cell"><span class="av-ring av-ring--track"><span class="avatar avatar--face">MV</span></span><span class="av-cap">member photo, no band</span></div>
         <div class="av-cell"><span class="av-ring av-ring--track"><span class="avatar avatar--unknown"><span class="ico-mask" style="--ico:url('icons/logo_1.svg'); width:24px; height:24px"></span></span></span><span class="av-cap">member, no photo</span></div>
         <div class="av-cell"><span class="av-ring av-ring--track"><span class="avatar avatar--unknown"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span></span><span class="av-cap">unknown, no band</span></div>
-        <div class="av-cell"><span class="av-ring av-ring--safe"><span class="avatar avatar--face">MV</span></span><span class="av-cap">safe</span></div>
-        <div class="av-cell"><span class="av-ring av-ring--warning"><span class="avatar avatar--face">MV</span></span><span class="av-cap">warning</span></div>
-        <div class="av-cell"><span class="av-ring av-ring--danger"><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:26px; height:26px"></span></span></span><span class="av-cap">dangerous</span></div>
-        <div class="av-cell"><span class="av-ring av-ring--invalid"><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:26px; height:26px"></span></span></span><span class="av-cap">invalid number</span></div>
-        <div class="av-cell"><span class="av-ring av-ring--invalid"><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/lock.svg'); width:24px; height:24px"></span></span></span><span class="av-cap">locked</span></div>
+        <div class="av-cell"><span class="av-ring av-ring--full"><span class="avatar avatar--face">MV</span></span><span class="av-cap">safe</span></div>
         <div class="av-cell"><span class="avatar av-disc--red" style="width:64px;height:64px;"><span class="ico-mask" style="--ico:url('icons/block.svg'); width:30px; height:30px"></span></span><span class="av-cap">blocked</span></div>
       </div>
+      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);"><strong>The word ring.</strong> What the caller must be told is written round the image, in the app's language: a full ring with the word in white capitals. It is always a word ring, whatever the ring style. There is <strong>no striped ring</strong> any more.</p>
+      <div class="av-row" style="margin-bottom: 16px;">
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-elevated)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">REPORTED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(60.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(120.0 128 128)"><textPath href="#wr-path" startOffset="50%">REPORTED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(180.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(240.0 128 128)"><textPath href="#wr-path" startOffset="50%">REPORTED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(300.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar avatar--face">MV</span></span><span class="av-cap">reported</span></div>
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">SUSPICIOUS</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(60.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(120.0 128 128)"><textPath href="#wr-path" startOffset="50%">SUSPICIOUS</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(180.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(240.0 128 128)"><textPath href="#wr-path" startOffset="50%">SUSPICIOUS</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(300.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:37px; height:37px"></span></span></span><span class="av-cap">suspicious</span></div>
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">INVALID</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(60.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(120.0 128 128)"><textPath href="#wr-path" startOffset="50%">INVALID</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(180.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(240.0 128 128)"><textPath href="#wr-path" startOffset="50%">INVALID</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(300.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:37px; height:37px"></span></span></span><span class="av-cap">invalid number</span></div>
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">LOCKED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(60.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(120.0 128 128)"><textPath href="#wr-path" startOffset="50%">LOCKED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(180.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(240.0 128 128)"><textPath href="#wr-path" startOffset="50%">LOCKED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(300.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/lock.svg'); width:37px; height:37px"></span></span></span><span class="av-cap">locked</span></div>
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-elevated)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">CAUTION</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(60.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(120.0 128 128)"><textPath href="#wr-path" startOffset="50%">CAUTION</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(180.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(240.0 128 128)"><textPath href="#wr-path" startOffset="50%">CAUTION</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(300.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar avatar--business"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3v2H5v14h4v-4h2v4h8V9h-6V3h-.5zM7 7h2v2H7V7zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm6-4h2v2h-2v-2zm0 4h2v2h-2v-2z"/></svg></span></span><span class="av-cap">spoofed business</span></div>
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-safe)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">VERIFIED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(60.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(120.0 128 128)"><textPath href="#wr-path" startOffset="50%">VERIFIED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(180.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(240.0 128 128)"><textPath href="#wr-path" startOffset="50%">VERIFIED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(300.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar avatar--face">MV</span></span><span class="av-cap">verified call</span></div>
+      </div>
+      <table class="t-body-m bc-table">
+        <thead><tr><th>Word (en / nl / fr)</th><th>Ring</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Locked</strong> / Vergrendeld / Verrouillé</td><td>red, red lock</td><td>A member whose account Calmido locked.</td></tr>
+          <tr><td><strong>Verified</strong> / Geverifieerd / Vérifié</td><td>green, the face</td><td>The handshake verified this call before it rang, and there is no warning. Android only.</td></tr>
+          <tr><td><strong>Caution</strong> / Let op / Attention</td><td>amber, the face</td><td>A business number scammers often show, unless you reported it Suspicious.</td></tr>
+          <tr><td><strong>Invalid</strong> / Ongeldig / Invalide</td><td>red, danger disc</td><td>A number that cannot exist: Calmido's flag, not a score.</td></tr>
+          <tr><td><strong>Suspicious</strong> / Verdacht / Suspect</td><td>red, danger disc</td><td>Threat band High.</td></tr>
+          <tr><td><strong>Reported</strong> / Gemeld / Signalé</td><td>amber, the face</td><td>Threat band Elevated, or your own Suspicious report.</td></tr>
+        </tbody>
+      </table>
+      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);"><strong>A saved contact keeps their face</strong>, never a disc. They get a ring only when their account is locked (red lock), when the handshake verified the call (Verified), or when you reported them yourself (that report's word). A community score gives them no ring, and neither does Caution: you chose to save that number.</p>
+      <small class="tok">Word ring: 19% of the image wide, with a white line of 1.2% inside it. Letters 62% of the ring's width, bold, one size, smaller only if they don't fit. The word three times: the first centred at the top, the others clockwise with equal gaps, a bullet in the middle of each gap. Other rings: 7.7% wide; the face is inset 11%. In front of the ringing name on Android: ⚠︎ for a red caller, 🔒 for a locked member, ❕ for a spoofed business.</small>
     </div>
 
     <div class="panel">
       <h3>System caller ID — ring styles</h3>
-      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">The ring above has four styles, so the old images stay available. <strong>Arc</strong>: as above, the arc as long as the score. <strong>Full</strong>: the arc always full, in the band's colour; locked and invalid keep the striped ring. <strong>Word</strong>: Suspicious, Dangerous, a locked account and an invalid number get a full ring of their colour with the word written round it in white capitals, in the app's language, repeated so a cropped image still shows part of it; a thin white line parts it from a red disc. Safe and no band keep the arc and the track. <strong>Words</strong>: the same, in every app language (English, Dutch, French) in one ring. Android picks the style in code (<code>Avatars.Ring</code>); <strong>Full</strong> is the default, on iOS too. The Live Caller ID image (PIR) has no viewer language, so it draws Arc, Full or Words, never Word (api-service#903).</p>
-      <p class="t-body-m" style="margin: 0 0 8px;"><strong>Full</strong></p>
+      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">The style sets how a score without a word is drawn, and in how many languages a word ring speaks. <strong>Full</strong>: the ring always full, in the band's colour; Android's style (<code>Avatars.Ring</code>). <strong>Arc</strong>: the ring as long as the score, from 12 o'clock. <strong>Word</strong>: the word three times in one language. <strong>Words</strong>: the word once in English, Dutch and French; api-service's default, as the Live Caller ID image often doesn't know its viewer's language. When it does, it writes that language three times.</p>
+      <p class="t-body-m" style="margin: 0 0 8px;"><strong>Full and Arc</strong></p>
       <div class="av-row" style="margin-bottom: 16px;">
-        <div class="av-cell"><span class="av-ring av-ring--full-safe"><span class="avatar avatar--face">MV</span></span><span class="av-cap">safe</span></div>
-        <div class="av-cell"><span class="av-ring av-ring--full-warning"><span class="avatar avatar--face">MV</span></span><span class="av-cap">warning</span></div>
-        <div class="av-cell"><span class="av-ring av-ring--full-danger"><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:26px; height:26px"></span></span></span><span class="av-cap">dangerous</span></div>
-      </div>
-      <p class="t-body-m" style="margin: 0 0 8px;"><strong>Word</strong> (English shown)</p>
-      <div class="av-row" style="margin-bottom: 16px;">
-        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="107.5" fill="none" stroke="var(--c-threat-elevated)" stroke-width="41"/><circle cx="128" cy="128" r="87" fill="none" stroke="var(--c-white)" stroke-width="3"/><path id="wr-suspicious" d="M235.5,128 a107.5,107.5 0 1,1 -215.0,0 a107.5,107.5 0 1,1 215.0,0" fill="none"/><text dominant-baseline="central"><textPath href="#wr-suspicious" textLength="675" lengthAdjust="spacingAndGlyphs">SUSPICIOUS • SUSPICIOUS • SUSPICIOUS • </textPath></text></svg><span class="avatar avatar--face">MV</span></span><span class="av-cap">suspicious</span></div>
-        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="107.5" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="41"/><circle cx="128" cy="128" r="87" fill="none" stroke="var(--c-white)" stroke-width="3"/><path id="wr-dangerous" d="M235.5,128 a107.5,107.5 0 1,1 -215.0,0 a107.5,107.5 0 1,1 215.0,0" fill="none"/><text dominant-baseline="central"><textPath href="#wr-dangerous" textLength="675" lengthAdjust="spacingAndGlyphs">DANGEROUS • DANGEROUS • DANGEROUS • </textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:36px; height:36px"></span></span></span><span class="av-cap">dangerous</span></div>
-        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="107.5" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="41"/><circle cx="128" cy="128" r="87" fill="none" stroke="var(--c-white)" stroke-width="3"/><path id="wr-locked" d="M235.5,128 a107.5,107.5 0 1,1 -215.0,0 a107.5,107.5 0 1,1 215.0,0" fill="none"/><text dominant-baseline="central"><textPath href="#wr-locked" textLength="675" lengthAdjust="spacingAndGlyphs">LOCKED MEMBER • LOCKED MEMBER • </textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/lock.svg'); width:34px; height:34px"></span></span></span><span class="av-cap">locked</span></div>
-        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="107.5" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="41"/><circle cx="128" cy="128" r="87" fill="none" stroke="var(--c-white)" stroke-width="3"/><path id="wr-invalid-number" d="M235.5,128 a107.5,107.5 0 1,1 -215.0,0 a107.5,107.5 0 1,1 215.0,0" fill="none"/><text dominant-baseline="central"><textPath href="#wr-invalid-number" textLength="675" lengthAdjust="spacingAndGlyphs">INVALID NUMBER • INVALID NUMBER • </textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:36px; height:36px"></span></span></span><span class="av-cap">invalid number</span></div>
+        <div class="av-cell"><span class="av-ring av-ring--full"><span class="avatar avatar--face">MV</span></span><span class="av-cap">safe</span></div>
+        <div class="av-cell"><span class="av-ring av-ring--safe"><span class="avatar avatar--face">MV</span></span><span class="av-cap">safe, arc</span></div>
       </div>
       <p class="t-body-m" style="margin: 0 0 8px;"><strong>Words</strong></p>
       <div class="av-row">
-        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="107.5" fill="none" stroke="var(--c-threat-elevated)" stroke-width="41"/><circle cx="128" cy="128" r="87" fill="none" stroke="var(--c-white)" stroke-width="3"/><path id="wr-suspicious-all" d="M235.5,128 a107.5,107.5 0 1,1 -215.0,0 a107.5,107.5 0 1,1 215.0,0" fill="none"/><text dominant-baseline="central"><textPath href="#wr-suspicious-all" textLength="675" lengthAdjust="spacingAndGlyphs">SUSPICIOUS • VERDACHT • SUSPECT • </textPath></text></svg><span class="avatar avatar--face">MV</span></span><span class="av-cap">suspicious</span></div>
-        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="107.5" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="41"/><circle cx="128" cy="128" r="87" fill="none" stroke="var(--c-white)" stroke-width="3"/><path id="wr-dangerous-all" d="M235.5,128 a107.5,107.5 0 1,1 -215.0,0 a107.5,107.5 0 1,1 215.0,0" fill="none"/><text dominant-baseline="central"><textPath href="#wr-dangerous-all" textLength="675" lengthAdjust="spacingAndGlyphs">DANGEROUS • GEVAARLIJK • DANGEREUX • </textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:36px; height:36px"></span></span></span><span class="av-cap">dangerous</span></div>
-        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="107.5" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="41"/><circle cx="128" cy="128" r="87" fill="none" stroke="var(--c-white)" stroke-width="3"/><path id="wr-locked-all" d="M235.5,128 a107.5,107.5 0 1,1 -215.0,0 a107.5,107.5 0 1,1 215.0,0" fill="none"/><text dominant-baseline="central"><textPath href="#wr-locked-all" textLength="675" lengthAdjust="spacingAndGlyphs">LOCKED MEMBER • VERGRENDELD LID • MEMBRE VERROUILLÉ • </textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/lock.svg'); width:34px; height:34px"></span></span></span><span class="av-cap">locked</span></div>
-        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="107.5" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="41"/><circle cx="128" cy="128" r="87" fill="none" stroke="var(--c-white)" stroke-width="3"/><path id="wr-invalid-all" d="M235.5,128 a107.5,107.5 0 1,1 -215.0,0 a107.5,107.5 0 1,1 215.0,0" fill="none"/><text dominant-baseline="central"><textPath href="#wr-invalid-all" textLength="675" lengthAdjust="spacingAndGlyphs">INVALID NUMBER • ONGELDIG NUMMER • NUMÉRO INVALIDE • </textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:36px; height:36px"></span></span></span><span class="av-cap">invalid number</span></div>
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-elevated)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">REPORTED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(65.7 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(122.2 128 128)"><textPath href="#wr-path" startOffset="50%">GEMELD</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(178.8 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(236.6 128 128)"><textPath href="#wr-path" startOffset="50%">SIGNALÉ</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(294.3 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar avatar--face">MV</span></span><span class="av-cap">reported</span></div>
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">SUSPICIOUS</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(66.2 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(127.3 128 128)"><textPath href="#wr-path" startOffset="50%">VERDACHT</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(188.5 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(241.2 128 128)"><textPath href="#wr-path" startOffset="50%">SUSPECT</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(293.8 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:37px; height:37px"></span></span></span><span class="av-cap">suspicious</span></div>
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">INVALID</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(55.3 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(120.0 128 128)"><textPath href="#wr-path" startOffset="50%">ONGELDIG</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(184.8 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(244.7 128 128)"><textPath href="#wr-path" startOffset="50%">INVALIDE</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(304.7 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/danger.svg'); width:37px; height:37px"></span></span></span><span class="av-cap">invalid number</span></div>
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-dangerous)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">LOCKED</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(45.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(117.2 128 128)"><textPath href="#wr-path" startOffset="50%">VERGRENDELD</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(189.4 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(252.2 128 128)"><textPath href="#wr-path" startOffset="50%">VERROUILLÉ</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(315.0 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar av-disc--red"><span class="ico-mask" style="--ico:url('icons/lock.svg'); width:37px; height:37px"></span></span></span><span class="av-cap">locked</span></div>
+        <div class="av-cell"><span class="av-word"><svg viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="103.68" fill="none" stroke="var(--c-threat-elevated)" stroke-width="48.64"/><circle cx="128" cy="128" r="79.36" fill="none" stroke="var(--c-white)" stroke-width="3"/><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(0.0 128 128)"><textPath href="#wr-path" startOffset="50%">CAUTION</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(60.2 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(110.3 128 128)"><textPath href="#wr-path" startOffset="50%">LET OP</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(160.4 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(230.1 128 128)"><textPath href="#wr-path" startOffset="50%">ATTENTION</textPath></text><text style="font-size:30.2px" text-anchor="middle" dominant-baseline="central" transform="rotate(299.8 128 128)"><textPath href="#wr-path" startOffset="50%">•</textPath></text></svg><span class="avatar avatar--business"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3v2H5v14h4v-4h2v4h8V9h-6V3h-.5zM7 7h2v2H7V7zm0 4h2v2H7v-2zm0 4h2v2H7v-2zm6-4h2v2h-2v-2zm0 4h2v2h-2v-2z"/></svg></span></span><span class="av-cap">spoofed business</span></div>
       </div>
     </div>
 
@@ -1712,7 +1709,7 @@
         <figure><figcaption class="cc-caption">business</figcaption><img src="assets/avatar-matrix/business.webp" alt="Avatar matrix: businesses" loading="lazy"></figure>
         <figure><figcaption class="cc-caption">unknown number</figcaption><img src="assets/avatar-matrix/unknown.webp" alt="Avatar matrix: unknown numbers" loading="lazy"></figure>
       </div>
-      <small class="tok" style="display: block; margin-bottom: 8px;">Dangerous = threat band High, or an invalid number (which gets the striped ring). Warning = band Elevated. Red --c-threat-dangerous · amber --c-threat-elevated · green --c-threat-safe. One danger icon means “dangerous” everywhere — no skull. An unverified member's self-chosen name and photo are never shown: the API sends them to the member only (api-service 3.3.4). The caller card names what the number is — Calmido Member, Reported Caller, Dangerous Caller — and reads <strong>NOT VERIFIED</strong> where the logo sits.</small>
+      <small class="tok" style="display: block; margin-bottom: 8px;">Red = threat band High or an invalid number · amber = band Elevated. Red --c-threat-dangerous · amber --c-threat-elevated · green --c-threat-safe. One danger icon for red everywhere, no skull. An unverified member's self-chosen name and photo are never shown: the API sends them to the member only (api-service 3.3.4). A shielded member has the normal card: the C, no name, the shield lock in the flag row. No card reads NOT VERIFIED.</small>
       <small class="tok">Source: calmido-phone-android <code>app/src/screenshotTest/…/AvatarMatrixPreview.kt</code>; re-render with <code>./gradlew :app:updateDebugScreenshotTest --tests '*AvatarMatrix*'</code> when the rules change. Fixtures: contact Leonard Wolters, member Sanne Bakker, business HEMA / Support Afdeling.</small>
     </div>
   </section>
@@ -1736,7 +1733,7 @@
         <thead><tr><th>Avatar</th><th>Who</th><th>When</th></tr></thead>
         <tbody>
           <tr><td><span class="av"><span class="avatar avatar--face">MV</span><span class="av-badge av-badge--red"><span class="ico-mask" style="--ico:url('icons/lock.svg')"></span></span></span></td><td><strong>Locked</strong></td><td>A member whose account Calmido locked. Wins over the others.</td></tr>
-          <tr><td><span class="av"><span class="avatar avatar--unknown"><span class="ico-mask" style="--ico:url('icons/logo_1.svg'); width:22px; height:22px"></span></span></span></td><td><strong>Shielded</strong></td><td>A member who hides who they are: the Calmido C, no badge. Anonymous, not dangerous.</td></tr>
+          <tr><td><span class="av"><span class="avatar avatar--unknown"><span class="ico-mask" style="--ico:url('icons/logo_1.svg'); width:22px; height:22px"></span></span></span></td><td><strong>Shielded</strong></td><td>A member who hides who they are: the Calmido C, no badge. Anonymous, not a warning.</td></tr>
           <tr><td><span class="av"><span class="avatar avatar--face">MV</span></span></td><td><strong>Verified member</strong></td><td>Their own photo, else the Calmido C, no badge. The seal is the caller card's.</td></tr>
           <tr><td><span class="av"><span class="avatar avatar--unknown"><span class="ico-mask" style="--ico:url('icons/logo_1.svg'); width:22px; height:22px"></span></span></span></td><td><strong>Unverified member</strong></td><td>The Calmido C, no badge, never their own name or photo.</td></tr>
           <tr><td><span class="av"><span class="avatar avatar--face">MV</span></span></td><td><strong>Contact, business, unknown number</strong></td><td>No badge.</td></tr>
@@ -1748,26 +1745,27 @@
         <thead><tr><th>Chip</th><th>Says</th><th>Source</th></tr></thead>
         <tbody>
           <tr><td><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/block.svg')" aria-hidden="true"></span>Blocked</span></td><td><strong>Blocked</strong></td><td>Your own block.</td></tr>
-          <tr><td><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Dangerous</span></td><td><strong>Dangerous</strong></td><td>Your own Dangerous report, else the community score (band High). Your own report overrules the community, also when it is milder.</td></tr>
-          <tr><td><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Suspicious</span></td><td><strong>Suspicious</strong></td><td>Your own Suspicious report, else the community score (band Elevated). A Suspicious report also turns a community Dangerous into Suspicious.</td></tr>
-          <tr><td><span class="badge badge--compact badge--verified"><span class="ico-mask" style="--ico:url('icons/shield_check.svg')" aria-hidden="true"></span>Safe</span></td><td><strong>Safe</strong></td><td>Only your own Safe report. It also overrules the community: no Suspicious or Dangerous chip after it.</td></tr>
+          <tr><td><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Suspicious</span></td><td><strong>Suspicious</strong></td><td>The community score (band High). Your own report overrules the community, also when it is milder.</td></tr>
+          <tr><td><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Reported</span></td><td><strong>Reported</strong></td><td>Your own Suspicious report, else the community score (band Elevated). The report's button says Suspicious; the chip says Reported, also when the community's is Suspicious.</td></tr>
+          <tr><td><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Often faked</span></td><td><strong>Often faked</strong></td><td>A business number scammers often show: a caution, not a verdict.</td></tr>
+          <tr><td><span class="badge badge--compact badge--verified"><span class="ico-mask" style="--ico:url('icons/shield_check.svg')" aria-hidden="true"></span>Safe</span></td><td><strong>Safe</strong></td><td>Only your own Safe report. It also overrules the community: no Reported or Suspicious chip after it.</td></tr>
           <tr><td><span class="badge badge--compact badge--verified"><span class="ico-mask" style="--ico:url('icons/check.svg')" aria-hidden="true"></span>Confirmed</span></td><td><strong>Confirmed</strong></td><td>Your own "the name is right" for a business card.</td></tr>
         </tbody>
       </table>
-      <small class="tok">One chip per row, the first that applies: Blocked › Dangerous / Suspicious › Safe › Confirmed. A community "safe" score gets no chip. Unrated has no chip in a list; it only shows on the threat meter.</small>
+      <small class="tok">One chip per row, the first that applies: Blocked › Suspicious / Reported › Often faked › Safe › Confirmed. A community "safe" score gets no chip. Unrated has no chip in a list; it only shows on the threat meter.</small>
     </div>
 
     <div class="panel">
       <h3>The chip</h3>
-      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">One chip per row, the verdict never on the avatar: Blocked › Suspicious / Dangerous › Safe › Confirmed. Safe is the user's own Safe report, Confirmed a business card they confirmed. Every chip is icon + word.</p>
+      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">One chip per row, the verdict never on the avatar: Blocked › Suspicious / Reported › Often faked › Safe › Confirmed. Safe is the user's own Safe report, Confirmed a business card they confirmed. Every chip is icon + word.</p>
       <div class="av-row" style="align-items: center;">
         <span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/block.svg')" aria-hidden="true"></span>Blocked</span>
-        <span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Suspicious</span>
-        <span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Dangerous</span>
+        <span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Reported</span>
+        <span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Suspicious</span>
         <span class="badge badge--compact badge--verified"><span class="ico-mask" style="--ico:url('icons/shield_check.svg')" aria-hidden="true"></span>Safe</span>
         <span class="badge badge--compact badge--verified"><span class="ico-mask" style="--ico:url('icons/check.svg')" aria-hidden="true"></span>Confirmed</span>
       </div>
-      <small class="tok">Compact: 20 tall · padding 0 × 8 · gap 4 · icon 12 · word 14 semibold. Blocked: the Dangerous fill and ink.</small>
+      <small class="tok">Compact: 20 tall · padding 0 × 8 · gap 4 · icon 12 · word 14 semibold. Blocked: the Suspicious (red) fill and ink.</small>
       <small class="tok" style="display:block;">Full size (Reports): the <a href="#threat-bar" style="color: var(--c-blue);">verdict chip</a>, 28 tall.</small>
     </div>
 
@@ -1780,16 +1778,16 @@
         <li><strong>Row 1:</strong> the name, <strong>always one line</strong>, opened too. A member's name only when verified; an unverified member's row 1 is the number, never "Calmido Member": the avatar shows it's a member. A long name is cut at the end with an ellipsis (…), never wrapped, and never pushes the call button away; screen readers read it in full. An unknown caller's row 1 is its number, which is never cut.</li>
         <li><strong>Foreign number:</strong> an unknown number from another country than the user's gets that country's flag before the number: 16 wide, aspect kept (about 16 × 11), 8 before the number; the country's name is its screen-reader label.</li>
         <li><strong>Row 1:</strong> the name or the number only, Body_L bold.</li>
-        <li><strong>Row 2:</strong> the call-direction icon 16, a 4 gap, the date and time in Body_M font-muted (never cut), then <strong>one compact chip</strong> (Blocked › Suspicious / Dangerous › Safe › Confirmed) if it fits, else only its icon (16, in the verdict's ink). <strong>No region</strong> on row 2.</li>
+        <li><strong>Row 2:</strong> the call-direction icon 16, a 4 gap, the date and time in Body_M font-muted (never cut), then <strong>one compact chip</strong> (Blocked › Suspicious / Reported › Often faked › Safe › Confirmed) if it fits, else only its icon (16, in the verdict's ink). <strong>No region</strong> on row 2.</li>
         <li><strong>Row 3</strong> (opened): <strong>always</strong> the number in digits • region in Body_M, for every caller, an unknown number too; "Invalid number" in ink-warning.</li>
         <li><strong>Opened:</strong> the <strong>action bar</strong> under a hairline: equal slots, icon 22 over its word 12, at least 44 tall: Add / Edit · Message · Block / Unblock · Report, and Call last for a caller with no call button on the row. <strong>Android</strong> adds <strong>Invite</strong> between Add / Edit and Message, for a contact or a number you reported Safe (never a member, a business or a caller we warn about); iOS invites from the contact detail. The question row goes: the bar's Report covers it.</li>
         <li><strong>Outcome:</strong> the direction icon's colour: <strong>green when the call connected, the danger ink when it was missed</strong> (not answered, or no connection), the block icon when declined. Never in words on a closed row; screen readers hear it on the icon ("Incoming, connected", "Incoming, missed").</li>
         <li><strong>Call button:</strong> the call icon, 24, in <strong>ink-green</strong>, in its 48 touch target on the right. <strong>Android:</strong> ink-green on dark only; on light it is font-body.</li>
-        <li><strong>No call button</strong> for a caller we warn about: Suspicious, Dangerous, Blocked, a locked member or an invalid number. <strong>Its 48 space stays empty</strong>, so the text keeps the width of every other row and nothing reflows when a verdict changes.</li>
+        <li><strong>No call button</strong> for a caller we warn about: Reported, Suspicious, Blocked, a locked member or an invalid number. <strong>Its 48 space stays empty</strong>, so the text keeps the width of every other row and nothing reflows when a verdict changes.</li>
         <li><strong>Question row</strong> (Report this call / Confirm the name): <strong>closed rows only</strong>, at most one per number, on that number's <strong>newest</strong> row, under a hairline divider with 8 above and below. Opening the row swaps it for the action bar.</li>
       </ul>
       <h4 style="margin: 24px 0 8px;">Example — closed rows</h4>
-      <p class="t-body-m" style="margin: 0 0 12px; color: var(--c-grey-ink);">One example for both apps, at 375&nbsp;px, light and dark. From the top: a verified member (their photo, no badge); a Suspicious contact with a long name, cut with an ellipsis, with the chip and no call button; an unknown number the community rates Dangerous: the number as name, the chip, no call button, no badge; a contact's normal call; a missed call (danger ink), the number's newest call, so the question row under it; an unknown number from abroad with its flag. The direction icon is 16, green when the call connected, the danger ink when it was missed.</p>
+      <p class="t-body-m" style="margin: 0 0 12px; color: var(--c-grey-ink);">One example for both apps, at 375&nbsp;px, light and dark. From the top: a verified member (their photo, no badge); a Reported contact with a long name, cut with an ellipsis, with the chip and no call button; an unknown number the community rates Suspicious: the number as name, the chip, no call button, no badge; a contact's normal call; a missed call (danger ink), the number's newest call, so the question row under it; an unknown number from abroad with its flag. The direction icon is 16, green when the call connected, the danger ink when it was missed.</p>
       <div class="theme-pair">
         <div data-theme="light">
           <div class="recents-mock">
@@ -1806,7 +1804,7 @@
               <span class="avatar avatar--face" style="width:40px;height:40px;font-size:14px;">AH</span>
               <div class="recents-mock__text">
                 <div class="recents-mock__first"><span class="recents-mock__name">Annemarie van den Hoogenband-Vermeulen</span></div>
-                <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_received.svg'); width:16px; height:16px; color: var(--c-ink-green);" aria-hidden="true"></span><span>Today 13:10</span><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Suspicious</span></div>
+                <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_received.svg'); width:16px; height:16px; color: var(--c-ink-green);" aria-hidden="true"></span><span>Today 13:10</span><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Reported</span></div>
               </div>
               <span class="recents-mock__call" aria-hidden="true"></span>
             </div>
@@ -1814,7 +1812,7 @@
               <span class="avatar avatar--unknown" style="width:40px;height:40px;"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
               <div class="recents-mock__text">
                 <div class="recents-mock__first"><span class="recents-mock__name">+31 85 208 11 40</span></div>
-                <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_missed.svg'); width:16px; height:16px; color: var(--c-ink-danger);" aria-hidden="true"></span><span>Today 12:41</span><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Dangerous</span></div>
+                <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_missed.svg'); width:16px; height:16px; color: var(--c-ink-danger);" aria-hidden="true"></span><span>Today 12:41</span><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Suspicious</span></div>
               </div>
               <span class="recents-mock__call" aria-hidden="true"></span>
             </div>
@@ -1860,7 +1858,7 @@
               <span class="avatar avatar--face" style="width:40px;height:40px;font-size:14px;">AH</span>
               <div class="recents-mock__text">
                 <div class="recents-mock__first"><span class="recents-mock__name">Annemarie van den Hoogenband-Vermeulen</span></div>
-                <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_received.svg'); width:16px; height:16px; color: var(--c-ink-green);" aria-hidden="true"></span><span>Today 13:10</span><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Suspicious</span></div>
+                <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_received.svg'); width:16px; height:16px; color: var(--c-ink-green);" aria-hidden="true"></span><span>Today 13:10</span><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Reported</span></div>
               </div>
               <span class="recents-mock__call" aria-hidden="true"></span>
             </div>
@@ -1868,7 +1866,7 @@
               <span class="avatar avatar--unknown" style="width:40px;height:40px;"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
               <div class="recents-mock__text">
                 <div class="recents-mock__first"><span class="recents-mock__name">+31 85 208 11 40</span></div>
-                <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_missed.svg'); width:16px; height:16px; color: var(--c-ink-danger);" aria-hidden="true"></span><span>Today 12:41</span><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Dangerous</span></div>
+                <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_missed.svg'); width:16px; height:16px; color: var(--c-ink-danger);" aria-hidden="true"></span><span>Today 12:41</span><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Suspicious</span></div>
               </div>
               <span class="recents-mock__call" aria-hidden="true"></span>
             </div>
@@ -1901,7 +1899,7 @@
         </div>
       </div>
       <h4 style="margin: 24px 0 8px;">Example — opened rows</h4>
-      <p class="t-body-m" style="margin: 0 0 12px; color: var(--c-grey-ink);">The same list with rows opened, light and dark. A verified member: row 3 shows the number and its region; then the action bar. A Suspicious contact with a long name: still one line, cut with an ellipsis; no call button on the row, so Call is the last action. An unknown number rated Dangerous: row 2 carries the chip, row 3 the number and its region; Call is the last action. An unknown number, the newest call of that number: row 3 shows the number and its region; its question row gives way to the action bar.</p>
+      <p class="t-body-m" style="margin: 0 0 12px; color: var(--c-grey-ink);">The same list with rows opened, light and dark. A verified member: row 3 shows the number and its region; then the action bar. A Reported contact with a long name: still one line, cut with an ellipsis; no call button on the row, so Call is the last action. An unknown number rated Suspicious: row 2 carries the chip, row 3 the number and its region; Call is the last action. An unknown number, the newest call of that number: row 3 shows the number and its region; its question row gives way to the action bar.</p>
       <div class="theme-pair">
         <div data-theme="light">
           <div class="recents-mock">
@@ -1923,7 +1921,7 @@
                 <span class="avatar avatar--face" style="width:40px;height:40px;font-size:14px;">AH</span>
                 <div class="recents-mock__text">
                   <div class="recents-mock__first"><span class="recents-mock__name">Annemarie van den Hoogenband-Vermeulen</span></div>
-                  <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_received.svg'); width:16px; height:16px; color: var(--c-ink-green);" aria-hidden="true"></span><span>Today 13:10</span><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Suspicious</span></div>
+                  <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_received.svg'); width:16px; height:16px; color: var(--c-ink-green);" aria-hidden="true"></span><span>Today 13:10</span><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Reported</span></div>
                   <div class="recents-mock__line">+31 20 555 12 34 • Netherlands</div>
                 </div>
                 <span class="recents-mock__call" aria-hidden="true"></span>
@@ -1935,7 +1933,7 @@
                 <span class="avatar avatar--unknown" style="width:40px;height:40px;"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
                 <div class="recents-mock__text">
                   <div class="recents-mock__first"><span class="recents-mock__name">+31 85 208 11 40</span></div>
-                  <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_missed.svg'); width:16px; height:16px; color: var(--c-ink-danger);" aria-hidden="true"></span><span>Today 12:41</span><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Dangerous</span></div>
+                  <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_missed.svg'); width:16px; height:16px; color: var(--c-ink-danger);" aria-hidden="true"></span><span>Today 12:41</span><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Suspicious</span></div>
                   <div class="recents-mock__line">+31 85 208 11 40 • Netherlands</div>
                 </div>
                 <span class="recents-mock__call" aria-hidden="true"></span>
@@ -1977,7 +1975,7 @@
                 <span class="avatar avatar--face" style="width:40px;height:40px;font-size:14px;">AH</span>
                 <div class="recents-mock__text">
                   <div class="recents-mock__first"><span class="recents-mock__name">Annemarie van den Hoogenband-Vermeulen</span></div>
-                  <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_received.svg'); width:16px; height:16px; color: var(--c-ink-green);" aria-hidden="true"></span><span>Today 13:10</span><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Suspicious</span></div>
+                  <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_received.svg'); width:16px; height:16px; color: var(--c-ink-green);" aria-hidden="true"></span><span>Today 13:10</span><span class="badge badge--compact badge--alert"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Reported</span></div>
                   <div class="recents-mock__line">+31 20 555 12 34 • Netherlands</div>
                 </div>
                 <span class="recents-mock__call" aria-hidden="true"></span>
@@ -1989,7 +1987,7 @@
                 <span class="avatar avatar--unknown" style="width:40px;height:40px;"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
                 <div class="recents-mock__text">
                   <div class="recents-mock__first"><span class="recents-mock__name">+31 85 208 11 40</span></div>
-                  <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_missed.svg'); width:16px; height:16px; color: var(--c-ink-danger);" aria-hidden="true"></span><span>Today 12:41</span><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Dangerous</span></div>
+                  <div class="recents-mock__second"><span class="ico-mask" style="--ico:url('icons/call/call_missed.svg'); width:16px; height:16px; color: var(--c-ink-danger);" aria-hidden="true"></span><span>Today 12:41</span><span class="badge badge--compact badge--stop"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Suspicious</span></div>
                   <div class="recents-mock__line">+31 85 208 11 40 • Netherlands</div>
                 </div>
                 <span class="recents-mock__call" aria-hidden="true"></span>
@@ -2270,14 +2268,10 @@
     <div class="panel">
       <h3>Name slot &amp; per-variant labels</h3>
       <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">
-        The name slot in the bottom row is always populated. Each variant ships a default English
-        label (and localised counterparts) that is rendered as the fallback when no per-instance
-        <code>displayName</code> is supplied. Only <strong>Shielded</strong> and <strong>Invalid</strong> go a step further:
-        their label always wins, even when a <code>displayName</code> is set, so a leaked name from
-        an upstream adapter can never surface on the card. The remaining variants — Member,
-        Business, Neutral, Warning, Locked — show <code>displayName</code> when present and fall
-        back to the label only when it is blank, so a caller can still see who the locked or
-        reported person is.
+        The name slot in the bottom row is always populated: the name, else <strong>Unknown</strong> (Onbekend / Inconnu), one
+        word for every nameless card, so a shielded member looks like any other. Only <strong>Invalid</strong> goes a step
+        further: its label always wins, even when a <code>displayName</code> is set. A member's name shows only when verified,
+        and never when shielded. No card reads NOT VERIFIED: an unverified member's card shows the Calmido logo.
       </p>
       <table style="width: 100%; border-collapse: collapse; font-family: var(--font-mono); font-size: 12px;">
         <thead>
@@ -2291,33 +2285,33 @@
         <tbody style="font-family: var(--font-display); font-size: 14px; color: var(--c-dark-blue);">
           <tr>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Member</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Calmido Member</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Unknown</td>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">displayName wins · label is fallback</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">“Anna Smith” → “Anna Smith”. blank → “Calmido Member”.</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">“Anna Smith” → “Anna Smith”. blank → “Unknown”.</td>
           </tr>
           <tr>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Business</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Unknown Caller</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Unknown</td>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">displayName wins · label is fallback</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">topLabel “HEMA” + “Support Afdeling” → HEMA on top, “Support Afdeling” as the name. blank → “Unknown Caller”.</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">topLabel “HEMA” + “Support Afdeling” → HEMA on top, “Support Afdeling” as the name. blank → “Unknown”.</td>
           </tr>
           <tr>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Neutral</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Unknown Caller</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Unknown</td>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">displayName wins · label is fallback</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">contact-only “Marie Dupont” → “Marie Dupont”. blank → “Unknown Caller”.</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">contact-only “Marie Dupont” → “Marie Dupont”. blank → “Unknown”.</td>
           </tr>
           <tr>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Warning</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Reported Caller</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Unknown</td>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">displayName wins · label is fallback</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">“Mark Helmsworth” → “Mark Helmsworth”. blank → “Reported Caller”.</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">“Mark Helmsworth” → “Mark Helmsworth”. blank → “Unknown”.</td>
           </tr>
           <tr>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Dangerous</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Dangerous Caller</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Dangerous (code name)</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Unknown</td>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">displayName wins · label is fallback</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">threat band <strong>High</strong> → red <code>alert</code> card + danger icon. blank → “Dangerous Caller”.</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">threat band <strong>High</strong> → red <code>alert</code> card + danger icon. blank → “Unknown”.</td>
           </tr>
           <tr>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Invalid</td>
@@ -2327,19 +2321,13 @@
           </tr>
           <tr>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Locked</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Locked Member</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">Unknown</td>
             <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">displayName wins · label is fallback</td>
-            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">“Anna Smith” → “Anna Smith”. blank → “Locked Member”.</td>
-          </tr>
-          <tr>
-            <td style="padding: 10px 12px;">Shielded</td>
-            <td style="padding: 10px 12px;">Anonymous Caller</td>
-            <td style="padding: 10px 12px;">label always wins · displayName ignored</td>
-            <td style="padding: 10px 12px;">a shielded member with displayName “The Donnie” → “Anonymous Caller”.</td>
+            <td style="padding: 10px 12px; border-bottom: 1px solid var(--c-light-grey);">“Anna Smith” → “Anna Smith”. blank → “Unknown”.</td>
           </tr>
         </tbody>
       </table>
-      <small class="tok" style="margin-top: 12px; display: block;">String resources: Android <code>R.string.call_screen_caller_*</code>; web mirrors the same keys via the i18n table. Override behaviour is owned by the variant enum — see <code>CallerCardVariant.overwriteName</code> in <code>app/src/main/java/com/calmido/app/ui/card/CallerCard.kt</code>.</small>
+      <small class="tok" style="margin-top: 12px; display: block;">String resources: Android <code>caller_card.unknown</code> and <code>call_screen.caller.invalid</code>; iOS <code>card.unknownName</code>.</small>
     </div>
 
     <div class="panel">
@@ -2592,8 +2580,8 @@
     </div>
 
     <div class="panel">
-      <h3>Warning · shielded · locked</h3>
-      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">Fixed-avatar variants — middle-row glyph is a CSS mask, not an image. <code>warning</code> swaps to an orange→red gradient; <code>alert</code> is the shared red→deep-red template for <em>locked / spoofing / scam / …</em> — defaults render a locked member; override <code>--cc-glyph</code> (and <code>--cc-glyph-size</code>) to swap the glyph and drop in a <code>caller-card__warning</code> label next to the avatar to name the threat. The name slot then falls back to <em>Anonymous</em>/<em>Unknown</em> when no identity is set, like <code>shielded</code> and <code>neutral</code>. <code>shielded</code> uses near-black with bright-green ink; <code>neutral</code> uses grey.</p>
+      <h3>Warning · locked</h3>
+      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">Fixed-avatar variants — middle-row glyph is a CSS mask, not an image. <code>warning</code> swaps to an orange→red gradient; <code>alert</code> is the shared red→deep-red template for <em>locked / spoofing / scam / …</em> — defaults render a locked member; override <code>--cc-glyph</code> (and <code>--cc-glyph-size</code>) to swap the glyph and drop in a <code>caller-card__warning</code> label next to the avatar to name the threat. The name slot falls back to <em>Unknown</em> when no identity is set. <code>neutral</code> uses grey. There is no shielded card: a shielded member gets the normal card, with the C and the shield lock in the flag row.</p>
       <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);"><strong>Threat-band selection (web directory).</strong> On the number pages the flagged variant is chosen by the backend <strong>threat band</strong> — see <code>domain-service/docs/rank-algorithm.md</code> (a bounded 0–1 risk interval with a traffic-light band). <strong>Elevated</strong> (warning) → <code>warning</code> (orange; keeps the caller's face — photo, else a white disc with an amber silhouette); <strong>High</strong> (dangerous) → the red <code>alert</code> template with the <strong>danger</strong> glyph (no skull — one danger icon on every surface, see Avatars), shipped on the web as <code>caller-card--dangerous</code>. <strong>Low / Unknown</strong> → not flagged. The band is decided from the interval's confidence bounds, so a lone unconfirmed complaint self-suppresses (stays Low) until corroborated.</p>
       <div class="cc-grid">
 
@@ -2619,23 +2607,7 @@
               <div class="caller-card__icon"><img src="icons/avatar.svg" alt=""></div>
             </div>
             <div class="caller-card__row caller-card__row--bottom">
-              <h4 class="caller-card__name">Unknown Caller</h4>
-              <p class="caller-card__meta">+31 6 12345678<span class="caller-card__meta-sep"> · </span>The Netherlands</p>
-            </div>
-          </article>
-        </figure>
-
-        <figure class="cc-cell">
-          <figcaption class="cc-caption">shielded</figcaption>
-          <article class="caller-card calmido_dotted_card caller-card--shielded">
-            <div class="caller-card__row caller-card__row--top">
-              <span class="caller-card__logo" aria-hidden="true"></span>
-            </div>
-            <div class="caller-card__row caller-card__row--middle">
-              <div class="caller-card__icon"><span class="caller-card__icon-mask" aria-hidden="true"></span></div>
-            </div>
-            <div class="caller-card__row caller-card__row--bottom">
-              <h4 class="caller-card__name">Anonymous</h4>
+              <h4 class="caller-card__name">Unknown</h4>
               <p class="caller-card__meta">+31 6 12345678<span class="caller-card__meta-sep"> · </span>The Netherlands</p>
             </div>
           </article>
@@ -2678,14 +2650,14 @@
         </figure>
 
         <figure class="cc-cell">
-          <figcaption class="cc-caption">dangerous (threat: High)</figcaption>
+          <figcaption class="cc-caption">suspicious (threat: High)</figcaption>
           <article class="caller-card calmido_dotted_card caller-card--alert" style="--cc-glyph: url('icons/danger.svg'); --cc-glyph-size: 34px;">
             <div class="caller-card__row caller-card__row--top"></div>
             <div class="caller-card__row caller-card__row--middle">
               <div class="caller-card__icon"><span class="caller-card__icon-mask" aria-hidden="true"></span></div>
             </div>
             <div class="caller-card__row caller-card__row--bottom">
-              <h4 class="caller-card__name">Dangerous Caller</h4>
+              <h4 class="caller-card__name">Unknown</h4>
               <p class="caller-card__meta">+31 6 12345678<span class="caller-card__meta-sep"> · </span>The Netherlands</p>
             </div>
           </article>
@@ -2702,7 +2674,7 @@
 
     <div class="panel">
       <h3>Anatomy</h3>
-      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">A single left-origin gauge for the caller's community-threat level. <strong>Safe is on the left (green), dangerous on the right (red)</strong>, so the raw 0–1 values map straight to a percentage. It is fed entirely by the backend threat interval on <code>community.threat</code> — see <code>domain-service/docs/rank-algorithm.md</code> — and carries no client-side heuristics, so every channel renders the same verdict. Three marks sit on the track: the <strong>gradient</strong> (the danger axis), the <strong>confidence band</strong> spanning <code>[lower, upper]</code> (tinted by the level), and a <strong>downward arrow</strong> at the <code>mean</code>. The title and axis labels are localised strings from content — EN <em>“Risk level”</em>, NL <em>“Risiconiveau”</em> — not part of the component.</p>
+      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">A single left-origin gauge for the caller's community-threat level. <strong>Safe is on the left (green), suspicious on the right (red)</strong>, so the raw 0–1 values map straight to a percentage. It is fed entirely by the backend threat interval on <code>community.threat</code> — see <code>domain-service/docs/rank-algorithm.md</code> — and carries no client-side heuristics, so every channel renders the same verdict. Three marks sit on the track: the <strong>gradient</strong> (the danger axis), the <strong>confidence band</strong> spanning <code>[lower, upper]</code> (tinted by the level), and a <strong>downward arrow</strong> at the <code>mean</code>. The title and axis labels are localised strings from content — EN <em>“Risk level”</em>, NL <em>“Risiconiveau”</em> — not part of the component.</p>
 
       <div class="cc-grid">
 
@@ -2714,36 +2686,36 @@
               <span class="threat-bar__band" style="left:12%;width:32%;" aria-hidden="true"></span>
               <span class="threat-bar__pointer" style="left:28%;" aria-hidden="true"></span>
             </div>
-            <div class="threat-bar__scale t-body-s"><span>Safe</span><span>Dangerous</span></div>
+            <div class="threat-bar__scale t-body-s"><span>Safe</span><span>Suspicious</span></div>
             <span class="badge threat-bar__verdict"><span class="ico-mask" style="--ico:url('icons/shield_check.svg')" aria-hidden="true"></span>Safe</span>
           </div>
           <p class="threat-bar__data">mean 0.28 · [0.12, 0.44] · lower &lt; 0.45</p>
         </figure>
 
         <figure class="cc-cell">
-          <figcaption class="cc-caption">Elevated · Verdacht</figcaption>
+          <figcaption class="cc-caption">Elevated · Gemeld</figcaption>
           <div class="threat-bar threat-bar--elevated">
             <p class="threat-bar__title t-label-s">Risk level</p>
-            <div class="threat-bar__meter" role="img" aria-label="Risk level: Suspicious">
+            <div class="threat-bar__meter" role="img" aria-label="Risk level: Reported">
               <span class="threat-bar__band" style="left:55.6%;width:38.7%;" aria-hidden="true"></span>
               <span class="threat-bar__pointer" style="left:75%;" aria-hidden="true"></span>
             </div>
-            <div class="threat-bar__scale t-body-s"><span>Safe</span><span>Dangerous</span></div>
-            <span class="badge threat-bar__verdict"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Suspicious</span>
+            <div class="threat-bar__scale t-body-s"><span>Safe</span><span>Suspicious</span></div>
+            <span class="badge threat-bar__verdict"><span class="ico-mask" style="--ico:url('icons/attention.svg')" aria-hidden="true"></span>Reported</span>
           </div>
           <p class="threat-bar__data">mean 0.75 · [0.56, 0.94] · lower ≥ 0.45</p>
         </figure>
 
         <figure class="cc-cell">
-          <figcaption class="cc-caption">High · Gevaarlijk</figcaption>
+          <figcaption class="cc-caption">High · Verdacht</figcaption>
           <div class="threat-bar threat-bar--high">
             <p class="threat-bar__title t-label-s">Risk level</p>
-            <div class="threat-bar__meter" role="img" aria-label="Risk level: Dangerous">
+            <div class="threat-bar__meter" role="img" aria-label="Risk level: Suspicious">
               <span class="threat-bar__band" style="left:73%;width:25%;" aria-hidden="true"></span>
               <span class="threat-bar__pointer" style="left:86%;" aria-hidden="true"></span>
             </div>
-            <div class="threat-bar__scale t-body-s"><span>Safe</span><span>Dangerous</span></div>
-            <span class="badge threat-bar__verdict"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Dangerous</span>
+            <div class="threat-bar__scale t-body-s"><span>Safe</span><span>Suspicious</span></div>
+            <span class="badge threat-bar__verdict"><span class="ico-mask" style="--ico:url('icons/danger.svg')" aria-hidden="true"></span>Suspicious</span>
           </div>
           <p class="threat-bar__data">mean 0.86 · [0.73, 0.98] · lower ≥ 0.72</p>
         </figure>
@@ -2756,7 +2728,7 @@
               <span class="threat-bar__band" style="left:20%;width:60%;" aria-hidden="true"></span>
               <span class="threat-bar__pointer" style="left:50%;" aria-hidden="true"></span>
             </div>
-            <div class="threat-bar__scale t-body-s"><span>Safe</span><span>Dangerous</span></div>
+            <div class="threat-bar__scale t-body-s"><span>Safe</span><span>Suspicious</span></div>
             <span class="badge threat-bar__verdict"><span class="ico-mask" style="--ico:url('icons/question_mark.svg')" aria-hidden="true"></span>Unrated</span>
           </div>
           <p class="threat-bar__data">no confidence — evidence too thin to rate</p>
@@ -2788,14 +2760,14 @@
         <li><strong>Track gradient</strong> (left→right) — <code>--c-threat-safe</code> 0% → <code>--c-threat-caution</code> 30% → <code>--c-threat-elevated</code> 58% → <code>--c-threat-dangerous</code> 100%.</li>
         <li><strong>Level colour</strong> (band tint + arrow) — Low <code>--c-dark-green</code>, Elevated <code>#F5A623</code>, High <code>--c-stop-red</code>, Unknown <code>--c-mid-grey</code>. Band is the level colour at ~38–45% opacity; arrow is the solid level colour.</li>
         <li><strong>Band fallback</strong> — prefer the server <code>band</code>. If it is absent, derive from the <em>lower</em> bound: <code>lower ≥ 0.72 → High</code>; <code>lower ≥ 0.45 → Elevated</code>; else <code>Low</code>; a null interval → <code>Unknown</code>. Gating on the lower bound means a lone unconfirmed complaint self-suppresses (stays Low) until corroborated.</li>
-        <li><strong>Verdict chip</strong> — every surface that shows the meter shows the verdict as an icon + word chip next to it, for every band: Safe (check, <code>--c-green-ink</code>), Suspicious (attention, <code>--c-threat-elevated-ink</code>), Dangerous (danger, <code>--c-threat-dangerous-ink</code>), Unrated (question mark, <code>light-grey</code> fill, <code>--c-body-ink</code>; "Unrated" / "Niet beoordeeld"; neutral, implies neither safe nor unsafe). Colour and position alone never carry the verdict: red and green are hard to tell apart for ~8% of men.</li>
-        <li><strong>Accessibility</strong> — the visible chip is the verdict; also expose it as a label on the meter (e.g. <code>"Risk level: Suspicious"</code>); the band and arrow are decorative.</li>
+        <li><strong>Verdict chip</strong> — every surface that shows the meter shows the verdict as an icon + word chip next to it, for every band: Safe (check, <code>--c-green-ink</code>), Reported (attention, <code>--c-threat-elevated-ink</code>), Suspicious (danger, <code>--c-threat-dangerous-ink</code>), Unrated (question mark, <code>light-grey</code> fill, <code>--c-body-ink</code>; "Unrated" / "Niet beoordeeld"; neutral, implies neither safe nor unsafe). Colour and position alone never carry the verdict: red and green are hard to tell apart for ~8% of men.</li>
+        <li><strong>Accessibility</strong> — the visible chip is the verdict; also expose it as a label on the meter (e.g. <code>"Risk level: Reported"</code>); the band and arrow are decorative.</li>
       </ul>
     </div>
 
     <div class="panel">
       <h3>Avatar threat arc</h3>
-      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">A ring gauge wrapped around the caller avatar, for compact surfaces that have no room for the full meter — most notably the <strong>OEM incoming-call screen in Android Screener mode</strong>, where the client only controls the caller-ID photo and label. It reuses the meter's level colours and is fed by the same <code>community.threat</code>: the sweep is the <code>mean</code>, the colour is the <code>band</code>. <strong>Unknown / no interval → no arc.</strong> The centre avatar is whatever the channel already renders (identity photo, or the flagged-caller glyph) — the arc is an independent overlay keyed to the band, never a replacement avatar.</p>
+      <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">A ring gauge wrapped around the caller avatar, for compact surfaces that have no room for the full meter — most notably the <strong>OEM incoming-call screen in Android Screener mode</strong>, where the client only controls the caller-ID photo and label. It reuses the meter's level colours and is fed by the same <code>community.threat</code>: the sweep is the <code>mean</code>, the colour is the <code>band</code>. <strong>Unknown / no interval → no arc</strong>, only the grey track round anyone but a saved contact. The arc is one ring style among others: today the system caller ID draws Safe as a full ring, and Reported and Suspicious as a word ring (see <a href="#avatars" style="color: var(--c-blue);">Avatars</a>). The centre avatar is whatever the channel already renders (identity photo, or the flagged-caller glyph) — the arc is an independent overlay keyed to the band, never a replacement avatar.</p>
 
       <div class="cc-grid">
 
@@ -2810,21 +2782,21 @@
         </figure>
 
         <figure class="cc-cell">
-          <figcaption class="cc-caption">Elevated · Verdacht</figcaption>
+          <figcaption class="cc-caption">Elevated · Gemeld</figcaption>
           <div class="threat-arc threat-arc--elevated" style="--ta-sweep:75%; --ta-fill:#FD5240; --ta-glyph:url('icons/attention.svg'); margin:8px auto;">
             <span class="threat-arc__track" aria-hidden="true"></span>
             <span class="threat-arc__sweep" aria-hidden="true"></span>
-            <span class="threat-arc__avatar" role="img" aria-label="Risk level: Suspicious"><span class="threat-arc__glyph"></span></span>
+            <span class="threat-arc__avatar" role="img" aria-label="Risk level: Reported"><span class="threat-arc__glyph"></span></span>
           </div>
           <p class="threat-bar__data">mean 0.75 → sweep 75% · around flag glyph</p>
         </figure>
 
         <figure class="cc-cell">
-          <figcaption class="cc-caption">High · Gevaarlijk</figcaption>
+          <figcaption class="cc-caption">High · Verdacht</figcaption>
           <div class="threat-arc threat-arc--high" style="--ta-sweep:86%; --ta-fill:#FD5240; --ta-glyph:url('icons/attention.svg'); margin:8px auto;">
             <span class="threat-arc__track" aria-hidden="true"></span>
             <span class="threat-arc__sweep" aria-hidden="true"></span>
-            <span class="threat-arc__avatar" role="img" aria-label="Risk level: Dangerous"><span class="threat-arc__glyph"></span></span>
+            <span class="threat-arc__avatar" role="img" aria-label="Risk level: Suspicious"><span class="threat-arc__glyph"></span></span>
           </div>
           <p class="threat-bar__data">mean 0.86 → sweep 86% · around flag glyph</p>
         </figure>
@@ -2843,7 +2815,7 @@
       <p class="t-body-m" style="margin: 0 0 16px; color: var(--c-grey-ink);">Everything a native client needs to overlay the arc on the avatar it already draws. Sizes are fractions of the avatar diameter, so the arc scales with the caller-ID bitmap.</p>
 
       <ul class="t-body-m" style="margin: 0 0 16px 18px; color: var(--c-grey-ink); line-height: 1.7;">
-        <li><strong>Input</strong> — the same <code>community.threat = { mean, band }</code> as the meter. <code>band</code> is <code>0 Unknown · 1 Low · 2 Elevated · 3 High</code>. <code>band = Unknown</code> or a missing interval → <strong>draw no arc</strong> (leave the avatar bare); never infer "safe".</li>
+        <li><strong>Input</strong> — the same <code>community.threat = { mean, band }</code> as the meter. <code>band</code> is <code>0 Unknown · 1 Low · 2 Elevated · 3 High</code>. <code>band = Unknown</code> or a missing interval → <strong>draw no arc</strong> (the track alone, or a saved contact's bare face); never infer "safe".</li>
         <li><strong>Geometry</strong> — ring thickness ≈ <code>7.7%</code> of the diameter, with a ≈ <code>3%</code> gap between ring and avatar (scale the avatar to fit inside). A faint neutral full-circle track sits under the sweep (~13% of the title colour).</li>
         <li><strong>Sweep</strong> — starts at 12 o'clock and goes clockwise; angle = <code>mean × 360°</code>, clamped to a <code>5%</code> minimum so a Low caller still shows a nub. Solid level colour, <strong>round cap</strong>.</li>
         <li><strong>Level colour</strong> — Low <code>--c-dark-green</code>, Elevated <code>#F5A623</code>, High <code>--c-stop-red</code> (identical to the meter). Unknown has no arc.</li>
