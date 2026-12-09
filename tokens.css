@@ -37,8 +37,9 @@
   --c-caller-warning-end:   #DF1803;  /* 4.9:1 with white */
   --c-caller-alert-start:   #D0103A;  /* 5.5:1 with white; alert-red was 3.25:1 */
   --c-caller-alert-end:     #C91300;  /* 5.9:1 with white */
-  /* ── word rings that are no band: their own colour, so an app reading a caller-ID picture tells them from the band rings (#97); below caller-warning-start, since Kotlin sets an object's vals in file order ── */
-  --c-ring-caution:         var(--c-caller-warning-start);  /* Caution ring, a business number scammers often show; apart from Reported's amber; 5.0:1 with white */
+  /* ── word rings that are no band: their own colour, so an app reading a caller-ID picture tells them from the band rings (#97). A ref only to a token above it: Kotlin sets an object's vals in file order ── */
+  --c-ring-caution:         #FACC15;  /* Caution ring, a business number scammers often show: yellow, the usual caution colour, apart from Reported's amber */
+  --c-ring-caution-ink:     var(--c-dark-blue);  /* the Caution ring's letters: 11.2:1 on ring-caution (white would be 1.5:1); the only word ring without white letters */
   /* ── neutrals observed in canvas (f7f7f8 base, 242 238 237 warm) ── */
   --c-canvas:               #F7F7F8;
   --c-canvas-warm:          #F2EEED;
