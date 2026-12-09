@@ -111,6 +111,8 @@ Named for the band, not the hue; fills only (meter, badges, arcs).
 | `threat-dangerous` | Stop Red `#FF3260` |
 | `threat-unrated` | Mid Grey `#C1C3EB` |
 
+Caution word ring: `ring-caution` = `caller-warning-start` `#B45309`, its own colour so apps reading a caller-ID picture tell it from the amber Reported ring (#97).
+
 Caller-card gradients: `caller-warning-start/end` `#B45309` → `#DF1803`, `caller-alert-start/end` `#D0103A` → `#C91300`.
 
 ### Neutrals

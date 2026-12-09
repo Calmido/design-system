@@ -32,6 +32,8 @@
   /* ── threat inks: the bright hues above are fills (meter, badges, arcs); text and icons on light use these ── */
   --c-threat-dangerous-ink: #D0103A;  /* 5.5:1 on white */
   --c-threat-elevated-ink:  #8A5300;  /* 6.3:1 on white */
+  /* ── word rings that are no band: their own colour, so an app reading a caller-ID picture tells them from the band rings (#97) ── */
+  --c-ring-caution:         var(--c-caller-warning-start);  /* Caution ring, a business number scammers often show; apart from Reported's amber; 5.0:1 with white */
   /* ── caller-card gradients: white ink stays ≥ 4.5:1 along the whole gradient ── */
   --c-caller-warning-start: #B45309;  /* 5.0:1 with white */
   --c-caller-warning-end:   #DF1803;  /* 4.9:1 with white */
