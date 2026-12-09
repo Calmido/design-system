@@ -111,7 +111,7 @@ Named for the band, not the hue; fills only (meter, badges, arcs).
 | `threat-dangerous` | Stop Red `#FF3260` |
 | `threat-unrated` | Mid Grey `#C1C3EB` |
 
-Caution word ring: `ring-caution` = `caller-warning-start` `#B45309`, its own colour so apps reading a caller-ID picture tell it from the amber Reported ring (#97).
+Caution word ring: `ring-caution` `#FACC15` (yellow, the usual caution colour) with letters in `ring-caution-ink` = Dark Blue `#081748` (11.2:1; white on yellow is 1.5:1). Its own colour so apps reading a caller-ID picture tell it from the amber Reported ring (#97); the only word ring without white letters.
 
 Caller-card gradients: `caller-warning-start/end` `#B45309` → `#DF1803`, `caller-alert-start/end` `#D0103A` → `#C91300`.
 
